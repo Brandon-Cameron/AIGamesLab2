@@ -1,6 +1,6 @@
 #include "NPC.h"
 
-NPC::NPC(Behaviour* t_behaviour) : m_behaviour(t_behaviour)
+NPC::NPC(Behaviour* t_behaviour, Player* t_target) : m_behaviour(t_behaviour), m_target(t_target)
 {
 	if (!m_tex.loadFromFile("ASSETS\\IMAGES\\NPCShip.png"))
 	{
@@ -52,9 +52,10 @@ void NPC::update()
 	m_sprite.setPosition(m_pos);
 	m_sprite.setRotation(sf::degrees(m_rotationVal));
 
-	m_behaviour->getSteering();
+	m_pos += m_behaviour->getSteering(m_target, m_pos) * m_speed;
+	m_sprite.setPosition(m_pos);
 
-	m_speed *= 0.99;
+	//m_speed *= 0.99;
 }
 
 void NPC::wrap()
@@ -75,6 +76,8 @@ void NPC::wrap()
 	{
 		m_sprite.setPosition(sf::Vector2f(m_sprite.getPosition().x, 1180));
 	}
+
+	m_pos;
 }
 
 void NPC::render(sf::RenderWindow& t_window)

@@ -25,10 +25,13 @@
     <ClCompile Include="player.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="arrive.h" />
     <ClInclude Include="behaviour.h" />
     <ClInclude Include="Game.h" />
     <ClInclude Include="npc.h" />
     <ClInclude Include="player.h" />
+    <ClInclude Include="pursue.h" />
+    <ClInclude Include="seek.h" />
     <ClInclude Include="wander.h" />
   </ItemGroup>
   <ItemGroup>

@@ -18,6 +18,8 @@ public:
 	void input();
 	void render(sf::RenderWindow& t_window);
 
+	sf::Vector2f getPos();
+
 	void wrap();
 
 private:

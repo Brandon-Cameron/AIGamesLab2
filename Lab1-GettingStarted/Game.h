@@ -53,7 +53,7 @@ private:
 
 	Player m_player;
 
-	NPC m_npc{ new Wander() };
+	NPC m_npc{ new Seek(), &m_player};
 
 };
 

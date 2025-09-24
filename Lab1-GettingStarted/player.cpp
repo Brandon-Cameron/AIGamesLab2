@@ -57,6 +57,8 @@ void Player::update()
 
 	wrap();
 
+	std::cout << "PLAYER POS : X: " << m_pos.x << " Y: " << m_pos.y << "\n";
+
 	m_speed *= 0.99;
 }
 
@@ -84,6 +86,11 @@ void Player::render(sf::RenderWindow& t_window)
 {
 	t_window.draw(m_sprite);
 	t_window.draw(shape);
+}
+
+sf::Vector2f Player::getPos()
+{
+	return m_pos;
 }
 
 void Player::wrap()
